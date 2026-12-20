@@ -1,9 +1,20 @@
 from rapidfuzz import fuzz, process
 
-print(fuzz.ratio("apple", "aple"))
+choices = [
+    "python",
+    "java",
+    "javascript",
+    "csharp",
+    "ruby",
+    "go",
+    "swift",
+    "kotlin",
+    "php",
+    "typescript",
+]
 
-foods = ["Pizza", "Hamburger", "Fried Chicken", "Pasta"]
+results = process.extract("pythn", choices, scorer=fuzz.ratio)
 
-result = process.extract("Piza", foods, scorer=fuzz.ratio, limit=4)
-
-print(result)
+print("Best matches:")
+for match in results:
+    print(f"{match[0]}: {match[1]}%")
