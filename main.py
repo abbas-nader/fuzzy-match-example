@@ -36,5 +36,15 @@ results = process.extract("piza", choices, scorer=fuzz.ratio, limit=3)
 
 for match in results:
     print(f"{match[0]}: {match[1]}%")
-    
 
+
+print("#################################")
+
+choices = ["python", "java", "javascript", "csharp", "php"]
+
+results = process.extract("java", choices, scorer=fuzz.ratio, score_cutoff=70)
+
+print("Matches with score above 70:")
+for match in results:
+    print(f"{match[0]}: {match[1]}%")
+    
