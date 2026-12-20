@@ -47,21 +47,30 @@ results = process.extract("java", choices, scorer=fuzz.ratio, score_cutoff=70)
 print("Matches with score above 70:")
 for match in results:
     print(f"{match[0]}: {match[1]}%")
-    
+
 print("########################################################")
 
 text1 = "Python Programming Language"
 text2 = "Language Python Programming"
 
 print("Ratio: ", fuzz.ratio(text1, text2))
-print("Token Sort: " , fuzz.token_sort_ratio(text1, text2))
+print("Token Sort: ", fuzz.token_sort_ratio(text1, text2))
 
 print("########################################################")
 
-text1= "Python"
-text2= "I love Python Programming"
+text1 = "Python"
+text2 = "I love Python Programming"
 
 print("Ratio: ", fuzz.ratio(text1, text2))
 print("Partial Ratio: ", fuzz.partial_ratio(text1, text2))
 
 print("########################################################")
+
+choices = ["Python", "Java", "JavaScript", "CSharp", "PHP"]
+
+results = process.extract(
+    "python", choices, scorer=fuzz.ratio, processor=lambda x: x.lower()
+)
+print("Matches with case-insensitive comparison:")
+for match in results:
+    print(f"{match[0]}: {match[1]}%")
