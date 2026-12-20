@@ -18,3 +18,23 @@ results = process.extract("pythn", choices, scorer=fuzz.ratio)
 print("Best matches:")
 for match in results:
     print(f"{match[0]}: {match[1]}%")
+
+print("#################################")
+
+choices = [
+    "pizza",
+    "pasta",
+    "hamburger",
+    "fried chicken",
+    "sandwich",
+    "cheeseburger",
+    "tacos",
+    "sushi",
+]
+
+results = process.extract("piza", choices, scorer=fuzz.ratio, limit=3)
+
+for match in results:
+    print(f"{match[0]}: {match[1]}%")
+    
+
