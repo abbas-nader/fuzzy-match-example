@@ -74,3 +74,18 @@ results = process.extract(
 print("Matches with case-insensitive comparison:")
 for match in results:
     print(f"{match[0]}: {match[1]}%")
+
+print("########################################################")
+
+foods = [
+    "پیتزا مخصوص",
+    "پیتزا مخلوط",
+    "پیتزا پپرونی",
+    "پیتزا سبزیجات",
+    "همبرگر مخصوص",
+    "چیز برگر",
+]
+query = "پیتزا مخلوط"
+results = process.extract(query, foods, scorer=fuzz.WRatio, limit=3, score_cutoff=60)
+for food, score, index in results:
+    print(f"{food} | Similarity: {score:.2f}%")
