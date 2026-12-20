@@ -19,7 +19,7 @@ print("Best matches:")
 for match in results:
     print(f"{match[0]}: {match[1]}%")
 
-print("#################################")
+print("########################################################")
 
 choices = [
     "pizza",
@@ -38,7 +38,7 @@ for match in results:
     print(f"{match[0]}: {match[1]}%")
 
 
-print("#################################")
+print("########################################################")
 
 choices = ["python", "java", "javascript", "csharp", "php"]
 
@@ -48,7 +48,7 @@ print("Matches with score above 70:")
 for match in results:
     print(f"{match[0]}: {match[1]}%")
     
-print("#################################")
+print("########################################################")
 
 text1 = "Python Programming Language"
 text2 = "Language Python Programming"
@@ -56,3 +56,12 @@ text2 = "Language Python Programming"
 print("Ratio: ", fuzz.ratio(text1, text2))
 print("Token Sort: " , fuzz.token_sort_ratio(text1, text2))
 
+print("########################################################")
+
+text1= "Python"
+text2= "I love Python Programming"
+
+print("Ratio: ", fuzz.ratio(text1, text2))
+print("Partial Ratio: ", fuzz.partial_ratio(text1, text2))
+
+print("########################################################")
