@@ -48,3 +48,11 @@ print("Matches with score above 70:")
 for match in results:
     print(f"{match[0]}: {match[1]}%")
     
+print("#################################")
+
+text1 = "Python Programming Language"
+text2 = "Language Python Programming"
+
+print("Ratio: ", fuzz.ratio(text1, text2))
+print("Token Sort: " , fuzz.token_sort_ratio(text1, text2))
+
