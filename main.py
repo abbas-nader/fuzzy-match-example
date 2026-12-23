@@ -89,3 +89,10 @@ query = "پیتزا مخلوط"
 results = process.extract(query, foods, scorer=fuzz.WRatio, limit=3, score_cutoff=60)
 for food, score, index in results:
     print(f"{food} | Similarity: {score:.2f}%")
+
+print("########################################################")
+
+food = "هلیم"
+
+results = process.extract("حلیم", food, scorer=fuzz.WRatio)
+print(f"Best match for '{food}': {results[0][0]} with similarity {results[0][1]:.2f}%")
